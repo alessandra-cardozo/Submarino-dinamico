@@ -1,0 +1,227 @@
+:root {
+  --color1: #306D85;
+  --color2: #D93A54;
+}
+
+body {
+  background-color: var(--color1);
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.sea {
+  margin: 40px auto 0 auto;
+  overflow: hidden;
+}
+
+.circle-wrapper {
+  position: relative;
+  background: linear-gradient(#2a5c70, #1f3f4d);
+  width: 300px;
+  height: 300px;
+  margin: 10px auto;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 6px solid #3d7c99;
+}
+
+.bubble {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #5fa1bf;
+  opacity: 0.9;
+  animation: bubble1-h-movement 1s ease-in infinite,
+             bubble1-v-movement 300ms ease-in-out infinite alternate,
+             bubble-scale-movement 300ms ease-in-out infinite alternate;
+}
+
+.submarine-wrapper {
+  height: 300px;
+  width: 300px;
+  padding: 30px 50px 30px 150px;
+  margin: 0 auto;
+  animation: diving 3s ease-in-out infinite, diving-rotate 3s ease-in-out infinite;
+  position: relative;
+}
+
+.submarine-body {
+  width: 150px;
+  height: 80px;
+  position: absolute;
+  top: 50px;
+  left: 25px;
+  background: linear-gradient(var(--color2), #b02c42);
+  border-radius: 40px;
+}
+
+.window {
+  width: 37px;
+  height: 37px;
+  position: absolute;
+  top: 23px;
+  right: 18px;
+  background: radial-gradient(circle at 30% 30%, #ffffff80, #234c5e 70%);
+  border-radius: 50%;
+  border: 3px solid var(--color2);
+  box-shadow: inset -2px -2px 5px rgba(255, 255, 255, 0.3),
+              inset 2px 2px 5px rgba(0, 0, 0, 0.3);
+  animation: eye-blink 4s ease-in-out infinite, eye-look-around 6s ease-in-out infinite;
+}
+
+.engine {
+  width: 30px;
+  height: 30px;
+  position: absolute;
+  top: 32px;
+  left: 53px;
+  background-color: #b02c42;
+  border-radius: 50%;
+  border: 5px solid var(--color2);
+}
+
+.light {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 40px 150px 40px;
+  border-color: transparent transparent #3f8aa8 transparent;
+  transform: rotate(-50deg);
+  top: 40px;
+  left: 99%;
+}
+
+.helix {
+  width: 30px;
+  height: 70px;
+  position: absolute;
+  top: 55px;
+  left: 0;
+  background: linear-gradient(var(--color2), #b02c42);
+  border-radius: 7px;
+}
+
+.hat {
+  width: 65px;
+  height: 25px;
+  position: absolute;
+  top: 26px;
+  left: 70px;
+  background: linear-gradient(var(--color2), #c43752);
+  border-radius: 10px 10px 0 0;
+}
+
+.periscope {
+  position: absolute;
+  width: 7px;
+  height: 20px;
+  background-color: var(--color2);
+  top: -27px;
+  left: 32px;
+  border-radius: 5px 5px 0 0;
+}
+
+.leds-wrapper {
+  width: 53px;
+  height: 13px;
+  position: relative;
+  top: 7px;
+  left: 7px;
+  background: linear-gradient(#a02a3f, #8c2436);
+  border-radius: 10px;
+}
+
+.leds {
+  position: absolute;
+  top: 4px;
+  left: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: white;
+  animation: leds-off 500ms linear infinite;
+}
+
+.leds::after,
+.leds::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: white;
+}
+
+.leds::after {
+  left: 17px;
+}
+
+.leds::before {
+  left: 34px;
+}
+
+/* Animações */
+@keyframes diving {
+  0%, 100% { top: 5px; }
+  50% { top: 15px; }
+}
+
+@keyframes diving-rotate {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+  75% { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes bubble1-h-movement {
+  0% { margin-left: 80%; }
+  100% { margin-left: -100%; }
+}
+
+@keyframes bubble1-v-movement {
+  0% { margin-top: 115px; }
+  100% { margin-top: 160px; }
+}
+
+@keyframes bubble-scale-movement {
+  0% { transform: scale(1.4); }
+  100% { transform: scale(0.9); }
+}
+
+@keyframes leds-off {
+  0% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+@keyframes eye-blink {
+  0%, 90%, 100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  95% {
+    transform: scaleY(0.1);
+    opacity: 0.5;
+  }
+}
+
+@keyframes eye-look-around {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+  75% {
+    transform: translateX(-1px);
+  }
+}
